@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List</title>
+    <link rel="stylesheet" href="./assets/style.css">
+    <script src="./assets/main.js" type="module"></script>
+</head>
+<body id="app">
+    <h1>Liste de tâches</h1>
+    <main class="task">
+        <section class="task__new">
+            <!-- Ajout d'un tâche -->
+            <h2>Ajouter une tâche</h2>
+            <div>
+                <label>Nom de la tâche</label>
+                <input type="text" v-model="newTaskName">
+            </div>
+            <div>
+                <label>Importance (1 à 5)</label>
+                <span v-for="oneLevel in taskLevels">
+                    <input type="radio" name="level" :value="oneLevel" v-model="newTaskLevel"> {{ oneLevel }}
+                </span>
+                
+            </div>
+            <div>
+                <label>Date limite</label>
+                <input type="date" v-model="newTaskDeadline"> {{ newTaskDeadline }}
+            </div>
+            <div>
+                <button @click="addTask">Ajouter</button> {{ registeredTasks.length }}
+            </div>
+        </section>
+        <section class="task__list">
+            <!-- Liste des tâches -->
+             <h2>Liste des tâches</h2>
+             <table>
+                <thead>
+                    <tr>
+                        <th>Nom de la tâche</th>
+                        <th>Importance</th>
+                        <th>Date limite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="oneTask in registeredTasks">
+                        <td>{{ oneTask.name }}</td>
+                        <td>{{ oneTask.level }}</td>
+                        <td>{{ oneTask.deadline }}</td>
+                    </tr>
+                </tbody>
+             </table>
+        </section>
+    </main>
+</body>
+</html>
