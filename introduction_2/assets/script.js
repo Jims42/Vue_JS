@@ -4,8 +4,10 @@ const app = {
   data() {
     return {
       tailleText: 16,
+      saisieInput:16,
       minTaille : 8,
       maxTaille : 48,
+
 
     };
   },
@@ -16,6 +18,22 @@ const app = {
         
       };
     },
+  },
+  watch:{
+     saisieInput(nouvelleValeur) {
+      if (nouvelleValeur === "" || nouvelleValeur === null) return;
+      if (nouvelleValeur > this.maxTaille) {
+        this.saisieInput = this.maxTaille;
+        this.tailleText = this.maxTaille;
+      } 
+      else if (nouvelleValeur >= this.minTaille) {
+        this.tailleText = nouvelleValeur;
+      }
+    },
+    tailleText(nouvelleTaille){
+      this.saisieInput=nouvelleTaille;
+    },
+
   },
   methods: {
     tailleSup() {
@@ -71,13 +89,10 @@ const app = {
       // }
     },
     niMoins(event) {
-      let valeur = Number(this.tailleText);
-if (!valeur || valeur < 8) {
-        valeur = 8;
+    if (!this.saisieInput || this.saisieInput < this.minTaille) {
+        this.saisieInput = this.minTaille;
+        this.tailleText = this.minTaille;
       }
-
-      this.tailleText = valeur;
-      event.target.value = valeur;
     }
     
   },

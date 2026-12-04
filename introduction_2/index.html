@@ -7,20 +7,21 @@
     <title>Introduction #2</title>
     <link rel="stylesheet" href="assets/style.css">
     <script type="module" src="assets/script.js"></script>
+   
 </head>
 
 <body>
-    <section id="app">
+    <section id="app" class="border">
         <h1>Changer la taille du texte</h1>
         <section class="modif">
-            <button @click="tailleSup">Augmenter la taille du texte</button>
-            <button @click="tailleInf">Diminuer la taille du texte</button>
+            <button id="up" @click="tailleSup">Augmenter la taille du texte</button>
+            <button id="down" @click="tailleInf">Diminuer la taille du texte</button>
             <label>taille actuelle :
-                <input type="number" :min="minTaille" :max="maxTaille" v-model="tailleText" @input="pasPlus " @blur="niMoins" > px
+                <span><input type="number" :min="minTaille" :max="maxTaille" v-model="saisieInput" @blur="niMoins"> px</span>
             </label>
-            
+
         </section>
-        <p :style="zoneText">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aperiam quos cupiditate mollitia
+        <p  class="caveat-brush-regular" :style="zoneText">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aperiam quos cupiditate mollitia
             magnam porro officiis voluptate, voluptatum maiores obcaecati, minus consectetur quam eaque corrupti quidem
             necessitatibus quibusdam est consequuntur inventore.</p>
     </section>

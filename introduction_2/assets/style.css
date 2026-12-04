@@ -1,16 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat+Brush&display=swap');
+
+:root {
+  --joie: #F4A261;
+  --calme: #2A9D8F;
+  --calme-2: #F1FAEE;
+  --mal-de-tete: #E63946;
+}
+
 *{
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+.caveat-brush-regular {
+  font-family: "Caveat Brush", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
 body{
     font-family: Verdana, Geneva, Tahoma, sans-serif;
+    min-height: 100vh;
+    align-content: center;
+    background-color: var(--joie);
+    color: var(--calme-2);
 }
 .modif{
     display: flex;
+    justify-content: space-between;
     gap: 15px;
+    text-align: center;
+    margin: 1em 0;
+}
+#down{
+    order: -1;
+}
+label{
+    order: -1;
+    display: flex;
+    flex-direction: column;
+}
+#app{
+    width: 600px;
+    margin: auto;
+    text-align: center;
+    padding: 3em;
+    border: 2px solid var(--mal-de-tete);
+    border-radius: 10px;
+    background-color: var(--calme);
+}
+button, input{
+    border: 2px solid var(--mal-de-tete);
+    border-radius: 10px;
+    background-color: var(--joie);
+}
+button{
+    padding: 2px 5px;
+    transition: all .8s ease-in-out;
+}
+button:hover{
+    transform: scale(1.2);
+}
+input{
+    text-align: center;
+    padding: 2px 5px;
+    font-weight: bold;
+}
+p{
+    transition: all .6s ease-in-out;}
 
-}
-.zoneText{
-    
-}
+        input:focus{
+        outline: none;
+    }
