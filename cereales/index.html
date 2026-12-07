@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Céréales</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <script type="module" src="assets/script.js"></script>
+</head>
+
+<body>
+    <div id="app">
+
+
+        <header>
+            <h1 class="color">cereales</h1>
+            <nav>
+                <fieldset id="recherche">
+                    <legend>rechercher</legend>
+                    <input type="text" name="rechercher" id="cerealesRech" placeholder="Nom du céréale">
+                </fieldset>
+                <fieldset id="filtre">
+                    <legend>filtrer</legend>
+                    <fieldset class="filtre__nutri">
+                        <legend>nutriscore</legend>
+                        <label :for="nutis" v-for="nutis in nutri">{{nutis}}<input type="checkbox" name="nutis"
+                                :id="nutis"></label>
+                    </fieldset>
+                    <fieldset class="filtre__nutri">
+                        <legend>catégorie</legend>
+                        <select name="catégorie" id="cat">
+                            <option value="Tous">Tous</option>
+                        </select>
+                    </fieldset>
+                </fieldset>
+            </nav>
+        </header>
+        <table>
+            <thead>
+                <tr>
+                    <th v-for=" titre in titreTh">
+                        {{ titre }}
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="article in myData" :key="article.id">
+                    <td v-for="donnees in article">
+                        {{donnees}}
+                    </td>
+                    <td>bo,jour</td>
+                    <td><a href="#" id="delete">X</a></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+    </div>
+</body>
+
+</html>

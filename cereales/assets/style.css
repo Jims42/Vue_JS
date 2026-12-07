@@ -1,0 +1,96 @@
+:root{
+    --color1:#111;
+    --color2:#222;
+    --color3:#333;
+    --color4:#444;
+    --color5:#664;
+    --color6:#fff;
+    --color7:#ffffffcc;
+    --color8:yellow;
+    --color9:yellowgreen;
+    --colorA:darkgreen;
+    --colorB:#009900cc;
+    --colorC:#cccc00cc;
+    --colorD:#cc6600cc;
+    --colorE:#cc0000cc;
+
+}
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+} 
+body{
+    background-color: var(--color1);
+}
+h1{
+    width: 40%;
+    text-align: center;
+    align-content: center;
+}
+    h1::first-letter{
+    text-transform: uppercase;
+}
+
+header{
+    display: flex;
+    justify-content: space-around;
+    padding: 5px 10px;
+    
+    
+}
+.color{
+    color: var(--color9);
+}
+fieldset{
+    color: var(--color6);
+    background-color: var(--color4);
+}
+#filtre{
+    display: flex;
+    gap: 5px;
+    padding: 0 60px 5px 10px;
+}
+nav{
+    width: 60%;
+    display: flex;
+    gap: 5px;
+
+}
+.filtre__nutri{
+    padding: 5px;
+
+    label, input{
+        margin: 5px;
+    }
+
+}
+#recherche{
+    align-content: center;
+    input{
+        background-color: var(--color4);
+        border: none;
+    }
+}
+table{
+    border-collapse: collapse;
+}
+thead{
+    background-color: var(--color4);
+    color: var(--color9);
+}
+th{
+    padding: 5px 10px;
+    font-variant: small-caps;
+}
+td{
+    color: var(--color7);
+    padding: 5px 10px;
+}
+
+#delete{
+    color: var(--colorE);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
