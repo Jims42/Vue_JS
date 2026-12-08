@@ -18,19 +18,24 @@
             <nav>
                 <fieldset id="recherche">
                     <legend>rechercher</legend>
-                    <input type="text" name="rechercher" id="cerealesRech" placeholder="Nom du céréale">
+                    <input type="text" name="rechercher" id="cerealesRech" placeholder="Nom du céréale"
+                        v-model="searchQuery">
                 </fieldset>
                 <fieldset id="filtre">
                     <legend>filtrer</legend>
                     <fieldset class="filtre__nutri">
                         <legend>nutriscore</legend>
-                        <label :for="nutis" v-for="nutis in nutri">{{nutis}}<input type="checkbox" name="nutis"
-                                :id="nutis"></label>
+                        <label :for="nutis" v-for="nutis in nutri" key="nutis">{{nutis}}
+                            <input type="checkbox" name="nutis" :id="nutis" :value="nutis" v-model="selectedNutri">
+                        </label>
                     </fieldset>
                     <fieldset class="filtre__nutri">
                         <legend>catégorie</legend>
-                        <select name="catégorie" id="cat">
+                        <select name="catégorie" id="cat" v-model="selectedCategory">
                             <option value="Tous">Tous</option>
+                            <option value="sans-sucre">Sans sucre</option>
+                            <option value="pauvre-sel">Pauvres en sel</option>
+                            <option value="boost">Boost</option>
                         </select>
                     </fieldset>
                 </fieldset>
@@ -45,12 +50,14 @@
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="article in myData" :key="article.id">
-                    <td v-for="donnees in article">
+                <tr v-for="article in filteredData" :key="article.id">
+                    <td v-for="(donnees, key, i) in article" :class="{idTab: i==0}">
                         {{donnees}}
                     </td>
-                    <td>bo,jour</td>
-                    <td><a href="#" id="delete">X</a></td>
+
+                    <td id="scoreNutri" :class="nutriColor(resultNutri(article.rating))">{{resultNutri(article.rating)}}
+                    </td>
+                    <td><a href="#" id="delete-btn" @click.prevent="supprimerLigne(article.id)">X</a></td>
                 </tr>
 
             </tbody>

@@ -1,96 +1,120 @@
-:root{
-    --color1:#111;
-    --color2:#222;
-    --color3:#333;
-    --color4:#444;
-    --color5:#664;
-    --color6:#fff;
-    --color7:#ffffffcc;
-    --color8:yellow;
-    --color9:yellowgreen;
-    --colorA:darkgreen;
-    --colorB:#009900cc;
-    --colorC:#cccc00cc;
-    --colorD:#cc6600cc;
-    --colorE:#cc0000cc;
+:root {
+  --color1: #111;
+  --color2: #222;
+  --color3: #333;
+  --color4: #444;
+  --color5: #664;
+  --color6: #fff;
+  --color7: #ffffffcc;
+  --color8: yellow;
+  --color9: yellowgreen;
+  --colorA: darkgreen;
+  --colorB: #009900cc;
+  --colorC: #cccc00cc;
+  --colorD: #cc6600cc;
+  --colorE: #cc0000cc;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background-color: var(--color1);
+}
+h1 {
+  width: 40%;
+  text-align: center;
+  align-content: center;
+}
+h1::first-letter {
+  text-transform: uppercase;
+}
 
+header {
+  display: flex;
+  justify-content: space-around;
+  padding: 5px 10px;
 }
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-} 
-body{
-    background-color: var(--color1);
+.color {
+  color: var(--color9);
 }
-h1{
-    width: 40%;
-    text-align: center;
-    align-content: center;
+fieldset {
+  color: var(--color6);
+  background-color: var(--color4);
 }
-    h1::first-letter{
-    text-transform: uppercase;
+#filtre {
+  display: flex;
+  gap: 5px;
+  padding: 0 60px 5px 10px;
 }
+nav {
+  width: 60%;
+  display: flex;
+  gap: 5px;
+}
+.filtre__nutri {
+  padding: 5px;
 
-header{
-    display: flex;
-    justify-content: space-around;
-    padding: 5px 10px;
-    
-    
+  label,
+  input {
+    margin: 5px;
+  }
 }
-.color{
-    color: var(--color9);
-}
-fieldset{
-    color: var(--color6);
+#recherche {
+  align-content: center;
+  input {
     background-color: var(--color4);
+    border: none;
+  }
 }
-#filtre{
-    display: flex;
-    gap: 5px;
-    padding: 0 60px 5px 10px;
+table {
+  border-collapse: collapse;
 }
-nav{
-    width: 60%;
-    display: flex;
-    gap: 5px;
-
+thead {
+  background-color: var(--color4);
+  color: var(--color9);
 }
-.filtre__nutri{
-    padding: 5px;
-
-    label, input{
-        margin: 5px;
-    }
-
+th {
+  padding: 5px 10px;
+  font-variant: small-caps;
 }
-#recherche{
-    align-content: center;
-    input{
-        background-color: var(--color4);
-        border: none;
-    }
-}
-table{
-    border-collapse: collapse;
-}
-thead{
-    background-color: var(--color4);
-    color: var(--color9);
-}
-th{
-    padding: 5px 10px;
-    font-variant: small-caps;
-}
-td{
-    color: var(--color7);
-    padding: 5px 10px;
+td {
+  color: var(--color7);
+  padding: 5px 10px;
 }
 
-#delete{
-    color: var(--colorE);
-    font-size: 1.5rem;
-    font-weight: bold;
-    text-decoration: none;
+#delete-btn {
+  color: var(--colorE);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+#scoreNutri {
+  padding: 5px;
+  text-align: center;
+}
+.nutri-A {
+  background-color: var(--colorA);
+  font-weight: bold;
+  color: var(--color6);
+}
+.nutri-B {
+  background-color: var(--colorB);
+}
+.nutri-C {
+  background-color: var(--colorC);
+}
+.nutri-D {
+  background-color: var(--colorD);
+}
+.nutri-E {
+  background-color: var(--colorE);
+}
+.idTab{
+    color: var(--color8);
+    background-color: var(--color2);
+}
+#cat{
+    padding: 5git statuspx;
 }
