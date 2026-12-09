@@ -1,0 +1,165 @@
+import { createApp } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
+
+const app = {
+  data() {
+    return {
+      myData: [],
+      erreur: null,
+      chartInstance: null,
+      startOld: 1950,
+      endOld: 2000,
+      startYoung: 2012,
+      endYoung: 2022,
+      oldPop: [],
+      oldNai: [],
+      youngPop: [],
+      youngNai: [],
+    };
+  },
+  mounted() {
+    fetch("./assets/population.json")
+      .then((response) => {
+        return response.json();
+      })
+      .then((response) => {
+        this.myData = response;
+        this.graphOldPopulation();
+        this.graphOldNaissance();
+        this.graphYoungPopulation();
+      })
+      .catch((err) => {
+        this.erreur = err.message;
+      });
+  },
+  methods: {
+    filtreAnnee(debut, fin) {
+      const rawData = Array.isArray(this.myData) ? this.myData : [this.myData];
+      return rawData.filter((item) => item.annee >= debut && item.annee <= fin);
+    },
+    graphOldPopulation() {
+      const ctx = document.getElementById("myChartOldPopulation");
+
+      this.oldPop = this.filtreAnnee(this.startOld, this.endOld);
+
+      const labels = this.oldPop.map((item) => item.annee);
+      console.log(labels);
+      const populations = this.oldPop.map((item) => item.population);
+      console.log(populations);
+      new Chart(this.$refs.pop, {
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              type: "bar",
+              label: "Population (Barres)",
+              data: populations,
+              backgroundColor: "rgba(54, 162, 235, 0.5)",
+            },
+            {
+              type: "line",
+              label: "Population (Ligne)",
+              data: populations,
+              borderColor: "rgb(255, 99, 132)",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: false,
+            },
+          },
+        },
+      });
+    },
+    graphOldNaissance() {
+      const naiss = document.getElementById("myChartOldNaissance");
+
+      this.oldNai = this.filtreAnnee(this.startOld, this.endOld);
+
+      const labels = this.oldNai.map((item) => item.annee);
+
+      const naissances = this.oldNai.map((item) => item.naissances);
+
+      const diff = [0];
+      for (let i = 0; i < this.oldNai.length - 1; i++) {
+        let difference =
+          this.oldNai[i + 1].population - this.oldNai[i].population;
+        console.log(difference);
+        diff.push(difference);
+      }
+      console.log(diff);
+
+      new Chart(naiss, {
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              type: "bar",
+              label: "Naissances (Barres)",
+              data: naissances,
+              backgroundColor: "rgba(54, 162, 235, 0.5)",
+            },
+            {
+              type: "line",
+              label: "Difference de population (Ligne)",
+              data: diff,
+              borderColor: "rgb(255, 99, 132)",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: false,
+            },
+          },
+        },
+      });
+    },
+    graphYoungPopulation(){
+        const ctx2 = document.getElementById("myChartYoungPopulation");
+
+      this.youngPop = this.filtreAnnee(this.startYoung, this.endYoung);
+
+      const labels = this.youngPop.map((item) => item.annee);
+      const populations = this.youngPop.map((item) => item.population);
+
+      new Chart(this.$refs.yougPop, {
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              type: "bar",
+              label: "Population (Barres)",
+              data: populations,
+              backgroundColor: "rgba(54, 162, 235, 0.5)",
+            },
+            {
+              type: "line",
+              label: "Population (Ligne)",
+              data: populations,
+              borderColor: "rgb(255, 99, 132)",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: false,
+            },
+          },
+        },
+      });
+
+    },
+    graphYoungNaissance(){
+
+    },
+  },
+  computed: {},
+};
+createApp(app).mount("#app");

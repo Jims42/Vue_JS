@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistiques population</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/script.js"></script>
+
+</head>
+
+<body id="app">
+  <div>
+    <header>
+      <h1>population française</h1>
+      <div id="groupe">
+        <p>Sélectionnez une période :</p>
+        <ul id="groupe-choix">
+          <li>
+            <button type="button" data-start={{startOld}} data-end={{endOld}} value="{{startOld}}-{{endOld}}">1950-2000</button>
+          </li>
+          <li>
+            <button type="button" data-start={{startYoung}} data-end={{endYoung}} value="2012-2022">2012-2022</button>
+          </li>
+        </ul>
+      </div>
+    </header>
+    
+    <h2>{{startOld}}-{{endOld}}</h2>
+    <h3>Polpulation</h3>
+    <div class="graphs">
+      <canvas ref="pop" id="myChartOldPopulation"></canvas>
+    </div>
+    <h3>Naissances</h3>
+    <div class="graphs">
+      <canvas  ref="naiss" id="myChartOldNaissance"></canvas>
+    </div>
+  
+  
+    <h2>{{startYoung}}-{{endYoung}}</h2>
+    <h3>Population</h3>
+    <div class="graphs">
+      <canvas ref="yougPop" id="myChartYoungPopulation"></canvas>
+    </div>
+    <h3>Naissances</h3>
+    <div class="graphs">
+      <canvas id="myChartOldNaissance"></canvas>
+    </div>
+ 
+
+    
+  </div>
+</body>
+
+</html>
