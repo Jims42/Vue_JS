@@ -19,10 +19,10 @@
         <p>Sélectionnez une période :</p>
         <ul id="groupe-choix">
           <li>
-            <button type="button" data-start={{startOld}} data-end={{endOld}} value="{{startOld}}-{{endOld}}">1950-2000</button>
+            <button type="button"  :data-start="startOld" :data-end="endOld" :value="periodOld">{{periodOld}}</button>
           </li>
           <li>
-            <button type="button" data-start={{startYoung}} data-end={{endYoung}} value="2012-2022">2012-2022</button>
+            <button type="button" :data-start="2012" :data-end="2022" value="2012-2022">2012-2022</button>
           </li>
         </ul>
       </div>
@@ -46,7 +46,7 @@
     </div>
     <h3>Naissances</h3>
     <div class="graphs">
-      <canvas id="myChartOldNaissance"></canvas>
+      <canvas ref="youngNai" id="myChartYoungNaissance"></canvas>
     </div>
  
 

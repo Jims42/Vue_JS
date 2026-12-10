@@ -26,6 +26,7 @@ const app = {
         this.graphOldPopulation();
         this.graphOldNaissance();
         this.graphYoungPopulation();
+        this.graphYoungNaissance();
       })
       .catch((err) => {
         this.erreur = err.message;
@@ -37,7 +38,7 @@ const app = {
       return rawData.filter((item) => item.annee >= debut && item.annee <= fin);
     },
     graphOldPopulation() {
-      const ctx = document.getElementById("myChartOldPopulation");
+      // const ctx = document.getElementById("myChartOldPopulation");
 
       this.oldPop = this.filtreAnnee(this.startOld, this.endOld);
 
@@ -70,6 +71,7 @@ const app = {
               beginAtZero: false,
             },
           },
+          maintainAspectRatio:true,
         },
       });
     },
@@ -82,13 +84,7 @@ const app = {
 
       const naissances = this.oldNai.map((item) => item.naissances);
 
-      const diff = [0];
-      for (let i = 0; i < this.oldNai.length - 1; i++) {
-        let difference =
-          this.oldNai[i + 1].population - this.oldNai[i].population;
-        console.log(difference);
-        diff.push(difference);
-      }
+      const diff =this.calculDiff(this.oldNai)
       console.log(diff);
 
       new Chart(naiss, {
@@ -120,7 +116,7 @@ const app = {
       });
     },
     graphYoungPopulation(){
-        const ctx2 = document.getElementById("myChartYoungPopulation");
+        // const ctx2 = document.getElementById("myChartYoungPopulation");
 
       this.youngPop = this.filtreAnnee(this.startYoung, this.endYoung);
 
@@ -157,9 +153,62 @@ const app = {
 
     },
     graphYoungNaissance(){
+       
+        // const ctx2 = document.getElementById("myChartYoungNaissance");
+
+      this.youngNai = this.filtreAnnee(this.startYoung, this.endYoung);
+      
+
+      const labels = this.youngNai.map((item) => item.annee);
+      const naissances = this.youngNai.map((item) => item.naissances);
+      
+
+      const diff=this.calculDiff(this.youngNai)
+
+      new Chart(this.$refs.youngNai, {
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              type: "bar",
+              label: "Naissances (Barres)",
+              data: naissances,
+              backgroundColor: "rgba(54, 162, 235, 0.5)",
+            },
+            {
+              type: "line",
+              label: "Population (Ligne)",
+              data: diff,
+              borderColor: "rgb(255, 99, 132)",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: false,
+            },
+          },
+        },
+      });
 
     },
+    calculDiff(donnee){
+      const diff=[0];
+      for (let i = 0; i < donnee.length - 1; i++) {
+        let difference =
+          donnee[i + 1].population - donnee[i].population;
+        console.log(difference);
+       diff.push(difference);
+      }
+      return diff;
+    }
   },
-  computed: {},
+  computed: {
+   periodOld() {
+    return this.startOld + '-' + this.endOld;
+   }
+  },
 };
 createApp(app).mount("#app");
