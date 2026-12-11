@@ -48,7 +48,7 @@ const app = {
       console.log(populations);
       new Chart(this.$refs.pop, {
         data: {
-          labels: labels,
+          labels: labels,type:'anciens',
           datasets: [
             {
               type: "bar",
@@ -89,7 +89,7 @@ const app = {
 
       new Chart(naiss, {
         data: {
-          labels: labels,
+          labels: labels,type:'anciens',
           datasets: [
             {
               type: "bar",
@@ -125,7 +125,7 @@ const app = {
 
       new Chart(this.$refs.yougPop, {
         data: {
-          labels: labels,
+          labels: labels,type:'jeunes',
           datasets: [
             {
               type: "bar",
@@ -166,6 +166,7 @@ const app = {
       const diff=this.calculDiff(this.youngNai)
 
       new Chart(this.$refs.youngNai, {
+        type:'jeunes',
         data: {
           labels: labels,
           datasets: [
@@ -191,6 +192,7 @@ const app = {
             },
           },
         },
+        
       });
 
     },
@@ -203,11 +205,21 @@ const app = {
        diff.push(difference);
       }
       return diff;
-    }
+    },
+    anciens(type){
+       Chart(this.$refs.youngNai)
+
+        },
+        jeunes(type){
+
+        }
   },
   computed: {
    periodOld() {
     return this.startOld + '-' + this.endOld;
+   },
+   periodYoung(){
+    return this.startYoung +'-'+this.endYoung
    }
   },
 };

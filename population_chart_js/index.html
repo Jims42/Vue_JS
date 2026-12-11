@@ -19,14 +19,15 @@
         <p>Sélectionnez une période :</p>
         <ul id="groupe-choix">
           <li>
-            <button type="button"  :data-start="startOld" :data-end="endOld" :value="periodOld">{{periodOld}}</button>
+            <button type="button" onclick="anciens('anciens')"  :data-start="startOld" :data-end="endOld" :value="periodOld">{{periodOld}}</button>
           </li>
           <li>
-            <button type="button" :data-start="2012" :data-end="2022" value="2012-2022">2012-2022</button>
+            <button type="button" onclick="jeunes('jeunes')" :data-start="startYoung" :data-end="endYoung" value="periodYoung">{{periodYoung}}</button>
           </li>
         </ul>
       </div>
     </header>
+
     
     <h2>{{startOld}}-{{endOld}}</h2>
     <h3>Polpulation</h3>
