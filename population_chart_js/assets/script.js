@@ -37,6 +37,21 @@ const app = {
       const rawData = Array.isArray(this.myData) ? this.myData : [this.myData];
       return rawData.filter((item) => item.annee >= debut && item.annee <= fin);
     },
+    choixPeriode(){
+      if(chart){
+        chart.destroy();
+      }
+      if(button==='old'){this.oldPop = this.filtreAnnee(this.startOld, this.endOld);}
+      
+    if (button==='young') {this.youngPop = this.filtreAnnee(this.startYoung, this.endYoung);}
+  
+  },
+  partieAvantXX(){
+    this.oldPop = this.filtreAnnee(this.startOld, this.endOld);
+  },
+    partieApresXX(){
+      this.youngPop = this.filtreAnnee(this.startYoung, this.endYoung);
+    },
     graphOldPopulation() {
       // const ctx = document.getElementById("myChartOldPopulation");
 
