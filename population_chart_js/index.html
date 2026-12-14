@@ -19,10 +19,10 @@
         <p>Sélectionnez une période :</p>
         <ul id="groupe-choix">
           <li>
-            <button type="button" onclick="anciens('anciens')"  :data-start="startOld" :data-end="endOld" :value="periodOld">{{periodOld}}</button>
+            <button type="button" id="old" @clilck="choixPeiode('old')"  :data-start="startOld" :data-end="endOld" :value="periodOld">{{periodOld}}</button>
           </li>
           <li>
-            <button type="button" onclick="jeunes('jeunes')" :data-start="startYoung" :data-end="endYoung" value="periodYoung">{{periodYoung}}</button>
+            <button type="button" id="young" @click="choixPeriode('young')" :data-start="startYoung" :data-end="endYoung" value="periodYoung">{{periodYoung}}</button>
           </li>
         </ul>
       </div>

@@ -23,10 +23,11 @@ const app = {
       })
       .then((response) => {
         this.myData = response;
-        this.graphOldPopulation();
-        this.graphOldNaissance();
-        this.graphYoungPopulation();
-        this.graphYoungNaissance();
+        this.choixPeriode('old');
+        // this.graphOldPopulation(old);
+        // this.graphOldNaissance();
+        // this.graphYoungPopulation();
+        // this.graphYoungNaissance();
       })
       .catch((err) => {
         this.erreur = err.message;
@@ -37,14 +38,102 @@ const app = {
       const rawData = Array.isArray(this.myData) ? this.myData : [this.myData];
       return rawData.filter((item) => item.annee >= debut && item.annee <= fin);
     },
-    choixPeriode(){
-      if(chart){
-        chart.destroy();
-      }
-      if(button==='old'){this.oldPop = this.filtreAnnee(this.startOld, this.endOld);}
+    choixPeriode(periode){
       
-    if (button==='young') {this.youngPop = this.filtreAnnee(this.startYoung, this.endYoung);}
+      if(periode==='old'){this.oldPop = this.filtreAnnee(this.startOld, this.endOld);}
+      
+    if (periode==='young') {this.youngPop = this.filtreAnnee(this.startYoung, this.endYoung);}
+    this.choixPeriode('old');
+    this.choixPeriode('young');
   
+  },
+  calculDiff(donnee){
+      const diff=[0];
+      for (let i = 0; i < donnee.length - 1; i++) {
+        let difference =
+          donnee[i + 1].population - donnee[i].population;
+        console.log(difference);
+       diff.push(difference);
+      }
+      return diff;
+    },
+  calculDiff(donnees) {
+      // Exemple : différence d'une année sur l'autre
+      return donnees.map((item, index) => {
+        if (index === 0) return 0;
+        return item.population - donnees[index - 1].population;
+      });
+    },
+  graphOldPopulation1(){
+
+    if(this.chartOld){
+        this.chartOld.destroy();
+      }
+      if(this.chartYoung){
+        this.chartYoung.destroy();
+      }
+
+    const labels = this.oldPop.map((item) => item.annee);   
+  const populations = this.oldPop.map((item) => item.population);
+
+  const labelsNai = this.oldPop.map((item) => item.annee);
+      const naissances = this.oldPop.map((item) => item.naissances);
+      const diff =this.calculDiff(this.oldPop)
+      console.log(diff);
+      
+      new chartOld(this.$refs.pop, {
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              type: "bar",
+              label: "Population (Barres)",
+              data: populations,
+              backgroundColor: "rgba(54, 162, 235, 0.5)",
+            },
+            {
+              type: "line",
+              label: "Population (Ligne)",
+              data: populations,
+              borderColor: "rgb(255, 99, 132)",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: false,
+            },
+          },
+          maintainAspectRatio:true,
+        },
+        data: {
+          labels: labelsNai,
+          datasets: [
+            {
+              type: "bar",
+              label: "Naissances (Barres)",
+              data: naissances,
+              backgroundColor: "rgba(54, 162, 235, 0.5)",
+            },
+            {
+              type: "line",
+              label: "Difference de population (Ligne)",
+              data: diff,
+              borderColor: "rgb(255, 99, 132)",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: false,
+            },
+          },
+        },
+      });
   },
   partieAvantXX(){
     this.oldPop = this.filtreAnnee(this.startOld, this.endOld);
@@ -61,6 +150,10 @@ const app = {
       console.log(labels);
       const populations = this.oldPop.map((item) => item.population);
       console.log(populations);
+
+      
+
+
       new Chart(this.$refs.pop, {
         data: {
           labels: labels,type:'anciens',
